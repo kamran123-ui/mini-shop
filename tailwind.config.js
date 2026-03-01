@@ -3,7 +3,7 @@ module.exports = {
   content: [
     "./src/**/*.{js,jsx,ts,tsx}", // React ke sare files scan kare
   ],
-  theme: {
+  theme : {
     extend: {}, // future custom design ke liye
   },
   plugins: [],

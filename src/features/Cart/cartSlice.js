@@ -13,8 +13,9 @@ const cartSlice = createSlice({
   name: "cart",
 
   // Cart ab items + quantity rakhega
-  initialState: [],
-
+  initialState: [], 
+// reducers ka use logic likhne ke liye hota h 
+// yani item add ya del change karna h to reducers ke andar likhate h
   reducers: {
     // ADD TO CART
     addToCart: (state, action) => {
@@ -28,12 +29,13 @@ const cartSlice = createSlice({
         existingItem.qty += 1;
       } else {
         // Agar nahi → new item add with qty = 1
-        state.push({ ...action.payload, qty: 1 });
+        state.push({ ...action.payload, qty: 1 });// ...action.payload: Iska matlab hai product ki saari purani details (name, price, image)
       }
     },
 
     // REMOVE FROM CART (sirf quantity kam)
     removeFromCart: (state, action) => {
+     //Kya ho raha hai?: Hum cart (state) mein dhoond rahe hain ki kya koi aisa item pehle se hai jiski id wahi hai jo hum abhi add kar rahe hain (action.payload.id).
       const itemIndex = state.findIndex(
         (item) => item.id === action.payload
       );
